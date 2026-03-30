@@ -89,7 +89,7 @@ const HotelDetails = () => {
 
             toast.success('Booking request submitted successfully!');
             const token = localStorage.getItem('token');
-            window.location.href = `http://localhost:5175/user?token=${token}`;
+            window.location.href = `http://localhost:5174/user?token=${token}`;
         } catch (error) {
             toast.error(error.response?.data?.message || 'Failed to submit booking');
         } finally {

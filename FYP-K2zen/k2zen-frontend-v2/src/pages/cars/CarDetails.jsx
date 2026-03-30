@@ -79,7 +79,7 @@ const CarDetails = () => {
             if (response.data.success) {
                 toast.success('Reservation request submitted successfully!');
                 const token = localStorage.getItem('token');
-                window.location.href = `http://localhost:5175/user?token=${token}`;
+                window.location.href = `http://localhost:5174/user?token=${token}`;
             }
         } catch (error) {
             console.error('Booking error:', error);

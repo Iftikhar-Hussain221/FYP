@@ -76,7 +76,7 @@ const Booking = () => {
             
             toast.dismiss(loadingToast);
             toast.success('Adventure Booked! Your booking has been recorded.');
-            window.location.href = `http://localhost:5175/user?token=${token}`;
+            window.location.href = `http://localhost:5174/user?token=${token}`;
             
         } catch (error) {
             toast.dismiss(loadingToast);

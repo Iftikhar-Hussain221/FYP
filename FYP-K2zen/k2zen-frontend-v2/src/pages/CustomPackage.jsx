@@ -107,7 +107,7 @@ const CustomPackage = () => {
             await api.post('/user/custom-packages', formData);
             toast.success('Your dream package request has been submitted!');
             const token = localStorage.getItem('token');
-            window.location.href = `http://localhost:5175/user?token=${token}`;
+            window.location.href = `http://localhost:5174/user?token=${token}`;
         } catch (error) {
             toast.error(error.response?.data?.message || 'Failed to submit request');
         } finally {
