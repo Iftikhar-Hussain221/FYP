@@ -58,10 +58,7 @@ const packageSchema = new mongoose.Schema({
     url: String,
     publicId: String
   },
-  activities: {
-    type: [String],
-    enum: ['hiking', 'trekking', 'camping', 'jeep_safari', 'river_rafting', 'snow_trekking', 'sightseeing', 'fishing', 'photography', 'paragliding']
-  },
+  activities: [String],
   accommodation: {
     type: String,
     enum: ['standard_hotel', 'deluxe_hotel', 'luxury_resort', 'camping']

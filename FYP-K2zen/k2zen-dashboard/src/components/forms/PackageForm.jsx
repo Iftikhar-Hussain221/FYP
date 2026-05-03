@@ -13,7 +13,6 @@ const PackageForm = ({ initialData = {}, onSubmit, loading = false }) => {
     discountPrice: initialData.discountPrice || '',
     duration: initialData.duration || '',
     maxPeople: initialData.maxPeople || '',
-    locations: initialData.locations || [{ name: '', stay: '', activities: [] }],
     inclusions: initialData.inclusions || [],
     exclusions: initialData.exclusions || [],
     itinerary: initialData.itinerary || [{ day: 1, title: '', description: '' }],
@@ -65,25 +64,7 @@ const PackageForm = ({ initialData = {}, onSubmit, loading = false }) => {
     }));
   };
 
-  const handleLocationChange = (index, field, value) => {
-    const updatedLocations = [...formData.locations];
-    updatedLocations[index][field] = value;
-    setFormData((prev) => ({ ...prev, locations: updatedLocations }));
-  };
 
-  const addLocation = () => {
-    setFormData((prev) => ({
-      ...prev,
-      locations: [...prev.locations, { name: '', stay: '', activities: [] }],
-    }));
-  };
-
-  const removeLocation = (index) => {
-    setFormData((prev) => ({
-      ...prev,
-      locations: prev.locations.filter((_, i) => i !== index),
-    }));
-  };
 
   const handleItineraryChange = (index, field, value) => {
     const updatedItinerary = [...formData.itinerary];
@@ -296,63 +277,7 @@ const PackageForm = ({ initialData = {}, onSubmit, loading = false }) => {
         </div>
       </div>
 
-      {/* Locations */}
-      <div className="form-section">
-        <div className="flex items-center justify-between mb-3">
-          <h4 className="form-section-title">Locations</h4>
-          <button
-            type="button"
-            onClick={addLocation}
-            className="btn-secondary text-sm py-1"
-          >
-            <FiPlus className="w-4 h-4 mr-1" /> Add Location
-          </button>
-        </div>
 
-        {formData.locations.map((location, index) => (
-          <div key={index} className="border border-gray-200 rounded-lg p-4 mb-4">
-            <div className="flex items-center justify-between mb-2">
-              <h5 className="font-medium">Location {index + 1}</h5>
-              {formData.locations.length > 1 && (
-                <button
-                  type="button"
-                  onClick={() => removeLocation(index)}
-                  className="text-red-500 hover:text-red-700"
-                >
-                  <FiX className="w-4 h-4" />
-                </button>
-              )}
-            </div>
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
-              <input
-                type="text"
-                placeholder="Location Name"
-                value={location.name}
-                onChange={(e) => handleLocationChange(index, 'name', e.target.value)}
-                className="input-field text-sm"
-              />
-              <input
-                type="text"
-                placeholder="Stay (Hotel/Camp)"
-                value={location.stay}
-                onChange={(e) => handleLocationChange(index, 'stay', e.target.value)}
-                className="input-field text-sm"
-              />
-              <input
-                type="text"
-                placeholder="Activities (comma separated)"
-                value={location.activities.join(', ')}
-                onChange={(e) => handleLocationChange(
-                  index,
-                  'activities',
-                  e.target.value.split(',').map(s => s.trim())
-                )}
-                className="input-field text-sm"
-              />
-            </div>
-          </div>
-        ))}
-      </div>
 
       {/* Itinerary */}
       <div className="form-section">

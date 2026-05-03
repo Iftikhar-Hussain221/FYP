@@ -15,27 +15,28 @@ import {
   Linkedin,
   Mail
 } from 'lucide-react';
+import karamatImg from '../assets/team/karamat.png';
 
 const About = () => {
   const team = [
     {
       name: 'Wajahat Ali',
       role: 'Chief Executive Officer',
-      image: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=1974&auto=format&fit=crop',
+      image: '',
       bio: 'Visionary leader with a passion for redefining luxury travel and creating unforgettable experiences.',
       socials: { linkedin: '#', twitter: '#' }
     },
     {
       name: 'Karamat Ali',
       role: 'Social Media Head',
-      image: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?q=80&w=1974&auto=format&fit=crop',
+      image: karamatImg,
       bio: 'Digital storyteller capturing the essence of K2Zen through engaging social media narratives.',
       socials: { instagram: '#', facebook: '#' }
     },
     {
       name: 'Ehsan Ali',
       role: 'Marketing Director',
-      image: 'https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?q=80&w=2070&auto=format&fit=crop',
+      image: '',
       bio: 'Strategic thinker focused on bringing the magic of luxury exploration to seekers around the world.',
       socials: { linkedin: '#', mail: 'mailto:ehsan@k2zen.com' }
     }
@@ -248,6 +249,8 @@ const About = () => {
           </div>
         </div>
       </section>
+
+
 
       {/* Values Section */}
       <section className="py-24 bg-gray-900 text-white relative overflow-hidden">

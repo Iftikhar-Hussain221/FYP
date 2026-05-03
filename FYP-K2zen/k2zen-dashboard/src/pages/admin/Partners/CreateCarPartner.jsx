@@ -47,7 +47,7 @@ const CreateCarPartner = () => {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    
+
     // Validation
     if (!formData.name || !formData.email || !formData.password) {
       toast.error('Please fill all required fields');
@@ -112,7 +112,7 @@ const CreateCarPartner = () => {
                   onChange={handleChange}
                   className="pl-10 input-field"
                   required
-                  placeholder="John Doe"
+                  placeholder="fullname"
                 />
               </div>
             </div>

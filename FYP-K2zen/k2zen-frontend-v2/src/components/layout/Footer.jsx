@@ -50,13 +50,13 @@ const Footer = () => {
                                 <div className="mt-1 p-2 rounded-lg bg-gray-900 border border-gray-800 group-hover:border-primary-500 transition-colors">
                                     <MapPin size={18} className="text-primary-500" />
                                 </div>
-                                <span className="text-gray-400 leading-relaxed">123 Luxury Avenue, Paradise Valley, CA 90210, USA</span>
+                                <span className="text-gray-400 leading-relaxed">Skardu, Gilgit-Baltistan, Pakistan</span>
                             </li>
                             <li className="flex items-center space-x-4 group">
                                 <div className="p-2 rounded-lg bg-gray-900 border border-gray-800 group-hover:border-primary-500 transition-colors">
                                     <Phone size={18} className="text-primary-500" />
                                 </div>
-                                <span className="text-gray-400">+1 (555) 123-4567</span>
+                                <span className="text-gray-400">+92 3554135815</span>
                             </li>
                             <li className="flex items-center space-x-4 group">
                                 <div className="p-2 rounded-lg bg-gray-900 border border-gray-800 group-hover:border-primary-500 transition-colors">

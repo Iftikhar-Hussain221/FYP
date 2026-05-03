@@ -1,10 +1,11 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import { Fuel, Shield, Users, Gauge, ArrowRight, Star } from 'lucide-react';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { getImageUrl } from '../../utils/imageUtils';
 
 const CarCard = ({ car, listView = false }) => {
+    const navigate = useNavigate();
     const {
         _id,
         make,
@@ -21,8 +22,9 @@ const CarCard = ({ car, listView = false }) => {
     if (listView) {
         return (
             <motion.div
+                onClick={() => navigate(`/cars/${_id}`)}
                 whileHover={{ x: 10 }}
-                className="group bg-white rounded-[2rem] overflow-hidden shadow-sm hover:shadow-xl transition-all duration-500 border border-gray-100 flex flex-col md:flex-row h-full md:h-[280px]"
+                className="group cursor-pointer bg-white rounded-[2rem] overflow-hidden shadow-sm hover:shadow-xl transition-all duration-500 border border-gray-100 flex flex-col md:flex-row h-full md:h-[280px]"
             >
                 <div className="md:w-2/5 relative overflow-hidden p-6 bg-gray-50 flex items-center justify-center">
                     <img
@@ -87,8 +89,9 @@ const CarCard = ({ car, listView = false }) => {
 
     return (
         <motion.div
+            onClick={() => navigate(`/cars/${_id}`)}
             whileHover={{ y: -10 }}
-            className="group bg-white rounded-[2.5rem] overflow-hidden shadow-sm hover:shadow-2xl transition-all duration-500 border border-gray-100 flex flex-col h-full"
+            className="group cursor-pointer bg-white rounded-[2.5rem] overflow-hidden shadow-sm hover:shadow-2xl transition-all duration-500 border border-gray-100 flex flex-col h-full"
         >
             <div className="relative aspect-[16/10] overflow-hidden p-6 bg-gray-50">
                 <img

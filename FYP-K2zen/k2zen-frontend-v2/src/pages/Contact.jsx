@@ -47,7 +47,7 @@ const Contact = () => {
             <section className="relative py-20 bg-gray-900 overflow-hidden">
                 <div className="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?q=80&w=2021&auto=format&fit=crop')] bg-cover bg-center opacity-20 transform scale-110"></div>
                 <div className="absolute inset-0 bg-gradient-to-b from-gray-900/50 via-gray-900 to-gray-50"></div>
-                
+
                 <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
                     <motion.div
                         initial={{ opacity: 0, y: 20 }}
@@ -76,7 +76,7 @@ const Contact = () => {
                         >
                             <div className="bg-white rounded-3xl p-8 border border-gray-100 shadow-xl shadow-gray-200/50">
                                 <h3 className="text-2xl font-bold text-gray-900 mb-8 font-heading">Contact Details</h3>
-                                
+
                                 <div className="space-y-8">
                                     <div className="flex items-start space-x-4">
                                         <div className="w-12 h-12 bg-primary-50 rounded-2xl flex items-center justify-center text-primary-600 flex-shrink-0">
@@ -84,7 +84,7 @@ const Contact = () => {
                                         </div>
                                         <div>
                                             <p className="text-sm font-bold text-gray-400 uppercase tracking-widest mb-1">Office</p>
-                                            <p className="text-gray-700 font-medium">123 Luxury Avenue, Paradise Valley, CA 90210, USA</p>
+                                            <p className="text-gray-700 font-medium">Skardu, Gilgit-Baltistan, Pakistan</p>
                                         </div>
                                     </div>
 
@@ -94,7 +94,7 @@ const Contact = () => {
                                         </div>
                                         <div>
                                             <p className="text-sm font-bold text-gray-400 uppercase tracking-widest mb-1">Phone</p>
-                                            <p className="text-gray-700 font-medium">+1 (555) 123-4567</p>
+                                            <p className="text-gray-700 font-medium">+92 3554135815</p>
                                             <p className="text-gray-500 text-sm italic">Available 24/7 for premium guests</p>
                                         </div>
                                     </div>
@@ -143,7 +143,7 @@ const Contact = () => {
                         >
                             <div className="bg-white rounded-3xl p-8 md:p-12 border border-gray-100 shadow-2xl shadow-gray-200/50 relative overflow-hidden">
                                 <div className="absolute top-0 left-0 w-full h-2 bg-primary-500"></div>
-                                
+
                                 <div className="mb-12">
                                     <h3 className="text-4xl font-bold text-gray-900 mb-4 font-heading">Send a Message</h3>
                                     <p className="text-gray-500">Share your vision, and we'll handle the logistics.</p>
@@ -160,7 +160,7 @@ const Contact = () => {
                                             value={formData.name}
                                             onChange={handleChange}
                                             required
-                                            placeholder="John Doe"
+                                            placeholder="Full Name"
                                             className="w-full bg-gray-50 border-0 rounded-2xl py-4 px-6 focus:ring-2 focus:ring-primary-500 transition-all placeholder:text-gray-300"
                                         />
                                     </div>
@@ -175,7 +175,7 @@ const Contact = () => {
                                             value={formData.email}
                                             onChange={handleChange}
                                             required
-                                            placeholder="john@example.com"
+                                            placeholder="Iftikhar@gmail.com"
                                             className="w-full bg-gray-50 border-0 rounded-2xl py-4 px-6 focus:ring-2 focus:ring-primary-500 transition-all placeholder:text-gray-300"
                                         />
                                     </div>
@@ -189,7 +189,7 @@ const Contact = () => {
                                             name="phone"
                                             value={formData.phone}
                                             onChange={handleChange}
-                                            placeholder="+1 (555) 000-0000"
+                                            placeholder="+92 (555) 000-0000"
                                             className="w-full bg-gray-50 border-0 rounded-2xl py-4 px-6 focus:ring-2 focus:ring-primary-500 transition-all placeholder:text-gray-300"
                                         />
                                     </div>

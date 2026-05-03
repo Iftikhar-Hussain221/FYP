@@ -77,7 +77,7 @@ const Categories = () => {
             <div className="flex items-center justify-between">
                 <div>
                     <h1 className="text-2xl font-black text-slate-900 tracking-tight">Tour Categories</h1>
-                    <p className="text-slate-500 text-sm">Manage tour types like Honeymoon, Adventure, Corporate, etc.</p>
+                    <p className="text-slate-500 text-sm">Manage tour types like Adventure, Corporate, etc.</p>
                 </div>
                 <button
                     onClick={() => handleOpenModal()}
@@ -150,7 +150,7 @@ const Categories = () => {
                                     value={formData.name}
                                     onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                                     className="w-full px-4 py-3 rounded-xl border border-slate-200 focus:outline-none focus:border-emerald-500 focus:ring-4 focus:ring-emerald-500/5 transition-all text-xs"
-                                    placeholder="e.g. Honeymoon"
+                                    placeholder="e.g. Luxury, Standard, Deluxe"
                                 />
                             </div>
                             <div>

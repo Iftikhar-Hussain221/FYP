@@ -16,17 +16,20 @@ const AddPackage = () => {
       
       // Append basic fields
       Object.keys(data).forEach(key => {
-        if (key !== 'featuredImage' && key !== 'galleryImages' && key !== 'locations' && key !== 'itinerary' && key !== 'inclusions' && key !== 'exclusions' && key !== 'activities') {
+        if (key !== 'featuredImage' && key !== 'galleryImages' && key !== 'locations' && key !== 'itinerary' && key !== 'inclusions' && key !== 'exclusions' && key !== 'activities' && key !== 'images') {
           formData.append(key, data[key]);
         }
       });
 
-      // Append complex fields as JSON strings
-      formData.append('locations', JSON.stringify(data.locations));
-      formData.append('itinerary', JSON.stringify(data.itinerary));
-      formData.append('inclusions', JSON.stringify(data.inclusions));
-      formData.append('exclusions', JSON.stringify(data.exclusions));
-      formData.append('activities', JSON.stringify(data.activities));
+      // Append complex fields as JSON strings (guard against undefined)
+      formData.append('locations', JSON.stringify(data.locations || []));
+      formData.append('itinerary', JSON.stringify(data.itinerary || []));
+      formData.append('inclusions', JSON.stringify(data.inclusions || []));
+      formData.append('exclusions', JSON.stringify(data.exclusions || []));
+      formData.append('activities', JSON.stringify(data.activities || []));
+      if (data.images && data.images.length > 0) {
+        formData.append('images', JSON.stringify(data.images));
+      }
 
       // Append files
       if (data.featuredImage) {

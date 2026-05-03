@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import Hero from '../components/home/Hero';
 import PackageCard from '../components/packages/PackageCard';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import api from '../api/api';
 import { motion } from 'framer-motion';
 import { Compass, ShieldCheck, CreditCard, Sparkles, ArrowUpRight, Hotel, Car, Camera, ArrowRight } from 'lucide-react';
@@ -10,8 +10,9 @@ import CarCard from '../components/cars/CarCard';
 import { getImageUrl } from '../utils/imageUtils';
 import TestimonialsCarousel from '../components/home/TestimonialsCarousel';
 
-const DestinationCard = ({ name, image, count, className }) => (
+const DestinationCard = ({ name, image, count, className, onClick }) => (
     <motion.div
+        onClick={onClick}
         whileHover={{ scale: 0.98 }}
         className={`relative rounded-3xl overflow-hidden group cursor-pointer ${className}`}
     >
@@ -28,6 +29,7 @@ const DestinationCard = ({ name, image, count, className }) => (
 );
 
 const Home = () => {
+    const navigate = useNavigate();
     const [featuredPackages, setFeaturedPackages] = useState([]);
     const [featuredHotels, setFeaturedHotels] = useState([]);
     const [featuredCars, setFeaturedCars] = useState([]);
@@ -227,6 +229,7 @@ const Home = () => {
                                     image={getImageUrl(dest.image, defaultImages[index % 4])}
                                     className={classes[index % 4]}
                                     count={dest.isPopular ? 'Popular' : 'Explore'}
+                                    onClick={() => navigate(`/packages?city=${dest.name}`)}
                                 />
                             );
                         })}

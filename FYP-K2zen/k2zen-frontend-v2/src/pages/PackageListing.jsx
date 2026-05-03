@@ -8,6 +8,7 @@ import { motion } from 'framer-motion';
 const PackageListing = () => {
     const [packages, setPackages] = useState([]);
     const [loading, setLoading] = useState(true);
+    const [viewMode, setViewMode] = useState('grid');
     const [searchParams] = useSearchParams();
     const [filters, setFilters] = useState({
         city: searchParams.get('city') || '',
@@ -66,8 +67,16 @@ const PackageListing = () => {
                             </button>
                         </div>
                         <div className="flex items-center bg-white p-1 rounded-2xl shadow-sm border border-gray-100">
-                            <button className="px-4 py-2 rounded-xl bg-primary-600 text-white shadow-lg text-sm font-bold">Grid</button>
-                            <button className="px-4 py-2 rounded-xl text-gray-400 hover:text-gray-900 text-sm font-bold">List</button>
+                            <button 
+                                onClick={() => setViewMode('grid')}
+                                className={`px-4 py-2 rounded-xl text-sm font-bold transition-colors ${viewMode === 'grid' ? 'bg-primary-600 text-white shadow-lg' : 'text-gray-400 hover:text-gray-900'}`}>
+                                Grid
+                            </button>
+                            <button 
+                                onClick={() => setViewMode('list')}
+                                className={`px-4 py-2 rounded-xl text-sm font-bold transition-colors ${viewMode === 'list' ? 'bg-primary-600 text-white shadow-lg' : 'text-gray-400 hover:text-gray-900'}`}>
+                                List
+                            </button>
                         </div>
                     </div>
                 </div>
@@ -167,9 +176,9 @@ const PackageListing = () => {
                                 ))}
                             </div>
                         ) : packages.length > 0 ? (
-                            <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+                            <div className={viewMode === 'grid' ? "grid grid-cols-1 md:grid-cols-2 gap-8" : "flex flex-col gap-6"}>
                                 {packages.map((pkg) => (
-                                    <PackageCard key={pkg._id} pkg={pkg} />
+                                    <PackageCard key={pkg._id} pkg={pkg} listView={viewMode === 'list'} />
                                 ))}
                             </div>
                         ) : (

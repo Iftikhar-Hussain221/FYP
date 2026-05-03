@@ -1,10 +1,11 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import { MapPin, Star, Building, Wifi, Coffee, Utensils, ArrowUpRight } from 'lucide-react';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { getImageUrl } from '../../utils/imageUtils';
 
 const HotelCard = ({ hotel }) => {
+    const navigate = useNavigate();
     const {
         _id,
         name,
@@ -18,8 +19,9 @@ const HotelCard = ({ hotel }) => {
 
     return (
         <motion.div
+            onClick={() => navigate(`/hotels/${_id}`)}
             whileHover={{ y: -10 }}
-            className="group bg-white rounded-[2.5rem] overflow-hidden shadow-sm hover:shadow-2xl transition-all duration-500 border border-gray-100 flex flex-col h-full"
+            className="group cursor-pointer bg-white rounded-[2.5rem] overflow-hidden shadow-sm hover:shadow-2xl transition-all duration-500 border border-gray-100 flex flex-col h-full"
         >
             {/* Image Container */}
             <div className="relative aspect-[16/10] overflow-hidden">
@@ -63,17 +65,6 @@ const HotelCard = ({ hotel }) => {
                         <span>Reserve Room</span>
                         <ArrowUpRight size={18} className="group-hover/link:translate-x-1 group-hover/link:-translate-y-1 transition-transform" />
                     </Link>
-
-                    <div className="flex -space-x-2">
-                        {[1, 2, 3].map(i => (
-                            <div key={i} className="w-8 h-8 rounded-full border-2 border-white bg-gray-200 overflow-hidden">
-                                <img src={`https://i.pravatar.cc/150?u=${i + 10}`} alt="user" />
-                            </div>
-                        ))}
-                        <div className="w-8 h-8 rounded-full border-2 border-white bg-primary-100 flex items-center justify-center text-[10px] font-black text-primary-600">
-                            +12
-                        </div>
-                    </div>
                 </div>
             </div>
         </motion.div>

@@ -43,9 +43,9 @@ const Booking = () => {
 
     const handleSubmit = async (e) => {
         e.preventDefault();
-        
+
         const loadingToast = toast.loading('Processing your booking...');
-        
+
         try {
             // Check if user is logged in (token exist in localStorage/api header)
             const token = localStorage.getItem('token');
@@ -73,11 +73,11 @@ const Booking = () => {
             };
 
             const response = await api.post('/user/bookings', payload);
-            
+
             toast.dismiss(loadingToast);
             toast.success('Adventure Booked! Your booking has been recorded.');
             window.location.href = `http://localhost:5174/user?token=${token}`;
-            
+
         } catch (error) {
             toast.dismiss(loadingToast);
             console.error('Booking Error:', error);
@@ -99,7 +99,7 @@ const Booking = () => {
     return (
         <div className="pt-32 pb-24 bg-gray-50 min-h-screen">
             <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-                <button 
+                <button
                     onClick={() => navigate(-1)}
                     className="flex items-center space-x-2 text-gray-500 hover:text-primary-600 transition-colors mb-8 font-bold text-sm uppercase tracking-widest"
                 >
@@ -123,13 +123,13 @@ const Booking = () => {
                                             <label className="text-xs font-black text-gray-400 uppercase tracking-widest px-1">Full Name</label>
                                             <div className="relative">
                                                 <User className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400" size={18} />
-                                                <input 
+                                                <input
                                                     required
                                                     type="text"
                                                     name="fullName"
                                                     value={bookingData.fullName}
                                                     onChange={handleInviteChange}
-                                                    placeholder="John Doe"
+                                                    placeholder="Iftikhar Hussain"
                                                     className="w-full bg-gray-50 border-none rounded-2xl py-4 pl-12 pr-4 text-sm focus:ring-2 focus:ring-primary-500 font-medium"
                                                 />
                                             </div>
@@ -138,13 +138,13 @@ const Booking = () => {
                                             <label className="text-xs font-black text-gray-400 uppercase tracking-widest px-1">Email Address</label>
                                             <div className="relative">
                                                 <Mail className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400" size={18} />
-                                                <input 
+                                                <input
                                                     required
                                                     type="email"
                                                     name="email"
                                                     value={bookingData.email}
                                                     onChange={handleInviteChange}
-                                                    placeholder="john@example.com"
+                                                    placeholder="iftikhar@gmail.com"
                                                     className="w-full bg-gray-50 border-none rounded-2xl py-4 pl-12 pr-4 text-sm focus:ring-2 focus:ring-primary-500 font-medium"
                                                 />
                                             </div>
@@ -153,7 +153,7 @@ const Booking = () => {
                                             <label className="text-xs font-black text-gray-400 uppercase tracking-widest px-1">Phone Number</label>
                                             <div className="relative">
                                                 <Phone className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400" size={18} />
-                                                <input 
+                                                <input
                                                     required
                                                     type="tel"
                                                     name="phone"
@@ -175,7 +175,7 @@ const Booking = () => {
                                             <label className="text-xs font-black text-gray-400 uppercase tracking-widest px-1">Start Date</label>
                                             <div className="relative">
                                                 <Calendar className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400" size={18} />
-                                                <input 
+                                                <input
                                                     required
                                                     type="date"
                                                     name="startDate"
@@ -189,7 +189,7 @@ const Booking = () => {
                                             <label className="text-xs font-black text-gray-400 uppercase tracking-widest px-1">Number of Guests</label>
                                             <div className="relative">
                                                 <Users className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400" size={18} />
-                                                <input 
+                                                <input
                                                     required
                                                     type="number"
                                                     min="1"
@@ -203,7 +203,7 @@ const Booking = () => {
                                     </div>
                                     <div className="space-y-2">
                                         <label className="text-xs font-black text-gray-400 uppercase tracking-widest px-1">Special Requests</label>
-                                        <textarea 
+                                        <textarea
                                             name="specialRequests"
                                             value={bookingData.specialRequests}
                                             onChange={handleInviteChange}
@@ -225,7 +225,7 @@ const Booking = () => {
                                     </div>
                                 </div>
 
-                                <button 
+                                <button
                                     type="submit"
                                     className="w-full bg-primary-600 hover:bg-primary-700 text-white py-5 rounded-[1.5rem] font-black text-lg transition-all shadow-xl shadow-primary-100 flex items-center justify-center space-x-3"
                                 >
@@ -240,8 +240,8 @@ const Booking = () => {
                         <div className="sticky top-32 space-y-8">
                             <div className="bg-white rounded-[2.5rem] overflow-hidden shadow-sm border border-gray-100">
                                 <div className="h-40 overflow-hidden">
-                                    <img 
-                                        src={getImageUrl(pkg.featuredImage?.url || pkg.images?.[0]?.url || pkg.images?.[0])} 
+                                    <img
+                                        src={getImageUrl(pkg.featuredImage?.url || pkg.images?.[0]?.url || pkg.images?.[0])}
                                         alt={pkg.title}
                                         className="w-full h-full object-cover"
                                     />
@@ -249,7 +249,7 @@ const Booking = () => {
                                 <div className="p-8">
                                     <h2 className="text-xl font-black text-gray-900 mb-2">{pkg.title}</h2>
                                     <p className="text-gray-400 text-sm font-bold uppercase tracking-widest mb-6">{pkg.destination}</p>
-                                    
+
                                     <div className="space-y-4 pt-6 border-t border-gray-50">
                                         <div className="flex justify-between text-sm">
                                             <span className="text-gray-500 font-medium">Fixed Package price</span>

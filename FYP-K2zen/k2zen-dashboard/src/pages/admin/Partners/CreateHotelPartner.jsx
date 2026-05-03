@@ -47,7 +47,7 @@ const CreateHotelPartner = () => {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    
+
     // Validation
     if (!formData.name || !formData.email || !formData.password) {
       toast.error('Please fill all required fields');
@@ -109,7 +109,7 @@ const CreateHotelPartner = () => {
                   onChange={handleChange}
                   className="pl-10 input-field"
                   required
-                  placeholder="John Doe"
+                  placeholder="Full Name"
                 />
               </div>
             </div>
